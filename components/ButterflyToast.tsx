@@ -23,7 +23,7 @@ export function ButterflyToast({ events, onDismiss }: ButterflyToastProps) {
   }, [events, onDismiss])
 
   return (
-    <div className="fixed bottom-6 left-6 z-50 space-y-2 max-w-xs pointer-events-none">
+    <div className="fixed bottom-24 left-3 z-50 space-y-2 max-w-[calc(100vw-1.5rem)] pointer-events-none">
       <AnimatePresence>
         {events.map(event => (
           <motion.div
