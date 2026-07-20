@@ -97,30 +97,30 @@ export default function SummaryPage() {
   return (
     <div className="min-h-screen bg-[#0c0f16] relative overflow-hidden">
       {/* Background glow */}
-      <div className={`absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(192,39,45,0.05)_0%,transparent_60%)] pointer-events-none`} />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(192,39,45,0.05)_0%,transparent_60%)] pointer-events-none" />
 
-      <div className="max-w-3xl mx-auto px-6 py-16 space-y-12 relative z-10">
+      <div className="w-full max-w-lg mx-auto px-4 py-10 space-y-6 relative z-10">
 
         {/* Outcome Badge */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="text-center space-y-4"
+          className="text-center space-y-3"
         >
           <p className="font-mono text-[#5c6478] text-xs uppercase tracking-widest">Run #{state.runNumber} Complete</p>
-          <div className={`inline-block px-8 py-6 bg-[#12161f]/80 border border-[#1e2430] rounded-2xl ${meta.glow}`}>
-            <p className={`font-bebas text-5xl tracking-widest ${meta.color}`}>{meta.title}</p>
+          <div className={`inline-block w-full px-5 py-5 bg-[#12161f]/80 border border-[#1e2430] rounded-2xl ${meta.glow}`}>
+            <p className={`font-bebas text-4xl tracking-widest ${meta.color}`}>{meta.title}</p>
           </div>
-          <p className="text-[#8b94a8] text-base italic max-w-md mx-auto leading-relaxed">{meta.subtitle}</p>
+          <p className="text-[#8b94a8] text-sm italic leading-relaxed">{meta.subtitle}</p>
         </motion.div>
 
-        {/* Key Stats */}
+        {/* Key Stats — 2x2 grid */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-4"
+          className="grid grid-cols-2 gap-3"
         >
           {[
             { label: "Ben's Fate", value: state.bensFate?.replace(/-/g, ' ') || '—' },
@@ -128,9 +128,9 @@ export default function SummaryPage() {
             { label: 'Finances', value: state.financialStability || '—' },
             { label: 'Vulture', value: state.vultureArc || '—' },
           ].map(stat => (
-            <div key={stat.label} className="bg-[#12161f]/60 border border-[#1e2430] rounded-xl p-4 text-center">
+            <div key={stat.label} className="bg-[#12161f]/60 border border-[#1e2430] rounded-xl p-3 text-center">
               <p className="text-[10px] font-mono text-[#5c6478] uppercase tracking-widest mb-1">{stat.label}</p>
-              <p className="text-sm text-[#eef1f8] font-medium capitalize">{stat.value}</p>
+              <p className="text-sm text-[#eef1f8] font-medium capitalize leading-snug">{stat.value}</p>
             </div>
           ))}
         </motion.div>
@@ -140,23 +140,23 @@ export default function SummaryPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.5 }}
-          className="bg-[#12161f]/60 border border-[#1e2430] rounded-2xl p-6 space-y-4"
+          className="bg-[#12161f]/60 border border-[#1e2430] rounded-2xl p-4 space-y-3"
         >
-          <div className="flex items-center gap-2 border-b border-[#1e2430] pb-3">
+          <div className="flex items-center gap-2 border-b border-[#1e2430] pb-2">
             <Users className="w-4 h-4 text-[#d4a017]" />
-            <h2 className="font-bebas text-xl tracking-wider text-[#eef1f8] uppercase">Final Relationships</h2>
+            <h2 className="font-bebas text-lg tracking-wider text-[#eef1f8] uppercase">Final Relationships</h2>
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 gap-2">
             {state.people.map(person => (
-              <div key={person.id} className="flex items-center gap-3">
+              <div key={person.id} className="flex items-center gap-2">
                 <img
                   src={`/avatars/${person.id}.png`}
                   alt={person.name}
-                  className="w-8 h-8 rounded-full object-cover border border-[#1e2430]"
+                  className="w-8 h-8 rounded-full object-cover border border-[#1e2430] shrink-0"
                   onError={e => { (e.target as HTMLImageElement).src = '' }}
                 />
-                <div>
-                  <p className="text-xs text-[#eef1f8] font-medium">{person.name}</p>
+                <div className="min-w-0">
+                  <p className="text-xs text-[#eef1f8] font-medium truncate">{person.name}</p>
                   <p className={`text-[10px] font-mono uppercase ${STATUS_COLOR[person.status] || 'text-[#5c6478]'}`}>
                     {person.status}
                   </p>
@@ -172,11 +172,11 @@ export default function SummaryPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.7 }}
-            className="bg-[#12161f]/60 border border-[#1e2430] rounded-2xl p-6 space-y-4"
+            className="bg-[#12161f]/60 border border-[#1e2430] rounded-2xl p-4 space-y-3"
           >
-            <div className="flex items-center gap-2 border-b border-[#1e2430] pb-3">
+            <div className="flex items-center gap-2 border-b border-[#1e2430] pb-2">
               <BookOpen className="w-4 h-4 text-[#d4a017]" />
-              <h2 className="font-bebas text-xl tracking-wider text-[#eef1f8] uppercase">Pivotal Decisions</h2>
+              <h2 className="font-bebas text-lg tracking-wider text-[#eef1f8] uppercase">Pivotal Decisions</h2>
             </div>
             <div className="space-y-3">
               {keyDecisions.map((entry, i) => (
@@ -184,7 +184,7 @@ export default function SummaryPage() {
                   <p className={`text-[10px] font-mono uppercase tracking-widest ${RISK_COLOR[entry.risk]}`}>
                     {entry.chapter.replace('ch', 'Chapter ').replace(/-/g, ' ')} · Turn {entry.turn}
                   </p>
-                  <p className="text-sm text-[#eef1f8]">{entry.choiceLabel}</p>
+                  <p className="text-sm text-[#eef1f8] leading-snug">{entry.choiceLabel}</p>
                   <p className="text-[10px] text-[#5c6478] italic">{entry.sceneTitle}</p>
                 </div>
               ))}
@@ -197,11 +197,11 @@ export default function SummaryPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.9 }}
-          className="text-center"
+          className="pb-6"
         >
           <button
             onClick={handlePlayAgain}
-            className="group relative inline-flex items-center gap-3 px-10 py-5 bg-[#0c0f16]/90 border border-[#c0272d]/50 rounded font-bebas text-2xl tracking-widest uppercase text-[#eef1f8] hover:text-white transition-all"
+            className="group relative w-full flex items-center justify-center gap-3 px-6 py-5 bg-[#0c0f16]/90 border border-[#c0272d]/50 rounded font-bebas text-2xl tracking-widest uppercase text-[#eef1f8] active:scale-[0.98] transition-transform"
           >
             <div className="absolute -inset-1 bg-gradient-to-r from-[#c0272d] via-[#eef1f8] to-[#1a4a8c] rounded blur-lg opacity-0 group-hover:opacity-40 transition duration-500" />
             <RefreshCw className="w-5 h-5 relative z-10 group-hover:rotate-180 transition-transform duration-500" />

@@ -30,8 +30,8 @@ export function IdentityToggle({ activeIdentity, isLocked = false, symbioteBonde
   }
 
   return (
-    <div className="flex justify-center my-8">
-      <div className="relative flex items-center bg-[#1e2430] rounded-full p-1 w-80 border border-[#2a3241]">
+    <div className="flex justify-center my-3">
+      <div className="relative flex items-center bg-[#1e2430] rounded-full p-1 w-full max-w-xs border border-[#2a3241]">
         {isLocked && (
           <div className="absolute -right-3 -top-3 z-20 bg-[#0c0f16] rounded-full p-1 border border-[#2a3241] shadow-lg" title="Identity Switch Unavailable">
             <Lock className="w-4 h-4 text-[#c0272d]" />

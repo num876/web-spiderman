@@ -60,14 +60,14 @@ export function DecisionPanel({ choices, onSelect, disabled }: Props) {
             transition={{ duration: 0.4, delay: idx * 0.1, type: "spring" }}
             onClick={() => onSelect(choice)}
             disabled={disabled}
-            className={`w-full text-left p-5 border-l-4 bg-[#0c0f16]/80 backdrop-blur-sm transition-all duration-300 flex items-center justify-between group relative overflow-hidden ${getRiskStyles(choice.risk)} ${disabled ? 'opacity-50 cursor-not-allowed' : 'hover:-translate-y-1 hover:scale-[1.01]'}`}
+            className={`w-full text-left p-4 border-l-4 bg-[#0c0f16]/80 backdrop-blur-sm transition-all duration-300 flex items-center justify-between group relative overflow-hidden ${getRiskStyles(choice.risk)} ${disabled ? 'opacity-50 cursor-not-allowed' : 'active:scale-[0.98]'}`}
             style={{ clipPath: 'polygon(0 0, 100% 0, 98% 100%, 2% 100%)' }}
           >
             {/* Hover Glint Effect */}
             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]" />
 
             <div className="flex flex-col relative z-10">
-              <span className="font-bebas text-2xl tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-[#eef1f8] to-[#8b94a8] group-hover:from-white group-hover:to-[#eef1f8] drop-shadow-sm">
+              <span className="font-bebas text-xl tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-[#eef1f8] to-[#8b94a8] group-hover:from-white group-hover:to-[#eef1f8] drop-shadow-sm">
                 <span className="opacity-50 mr-2 text-sm">{idx + 1}.</span> {choice.label}
               </span>
               <span className="text-[10px] font-mono uppercase tracking-widest opacity-80 mt-1 flex items-center gap-2">

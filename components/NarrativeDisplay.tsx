@@ -22,9 +22,9 @@ export function NarrativeDisplay({ narrative, speakerLines, isStreaming, isFlick
   return (
     <div 
       ref={containerRef}
-      className={`flex-1 p-8 overflow-y-auto custom-scrollbar relative z-10 ${isFlickering ? 'animate-pulse' : ''}`}
+      className={`flex-1 p-4 overflow-y-auto custom-scrollbar relative z-10 ${isFlickering ? 'animate-pulse' : ''}`}
     >
-      <div className="max-w-3xl space-y-6">
+      <div className="space-y-4">
         
         {/* Prose */}
         {narrative && (
@@ -32,7 +32,7 @@ export function NarrativeDisplay({ narrative, speakerLines, isStreaming, isFlick
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="text-[#eef1f8] leading-relaxed text-lg whitespace-pre-wrap font-sans font-light drop-shadow-md"
+            className="text-[#eef1f8] leading-relaxed text-base whitespace-pre-wrap font-sans font-light drop-shadow-md"
           >
             {narrative}
           </motion.div>
@@ -40,7 +40,7 @@ export function NarrativeDisplay({ narrative, speakerLines, isStreaming, isFlick
 
         {/* Dialogue */}
         {speakerLines.length > 0 && (
-          <div className="space-y-4 mt-6">
+          <div className="space-y-3 mt-4">
             <AnimatePresence>
               {speakerLines.map((line, idx) => {
                 const isPeterOrSpidey = line.character.toLowerCase().includes('peter') || line.character.toLowerCase().includes('spider') || line.character.toLowerCase().includes('symbiote')
@@ -70,10 +70,10 @@ export function NarrativeDisplay({ narrative, speakerLines, isStreaming, isFlick
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.4, delay: idx * 0.1 }}
-                    className={`flex items-start gap-4 ${isPeterOrSpidey ? 'flex-row-reverse' : 'flex-row'}`}
+                    className={`flex items-start gap-3 ${isPeterOrSpidey ? 'flex-row-reverse' : 'flex-row'}`}
                   >
                     {/* Avatar */}
-                    <div className={`w-10 h-10 rounded-full overflow-hidden shrink-0 mt-2 border-2 ${isPeterOrSpidey ? (isSymbiote ? 'border-white/50' : 'border-[#1a4a8c]') : 'border-[#1e2430]'}`}>
+                    <div className={`w-8 h-8 rounded-full overflow-hidden shrink-0 mt-1 border-2 ${isPeterOrSpidey ? (isSymbiote ? 'border-white/50' : 'border-[#1a4a8c]') : 'border-[#1e2430]'}`}>
                       <img 
                         src={`/avatars/${avatarId}.png`} 
                         alt={line.character}
@@ -85,10 +85,10 @@ export function NarrativeDisplay({ narrative, speakerLines, isStreaming, isFlick
                     </div>
                     
                     <div className={`flex flex-col ${isPeterOrSpidey ? 'items-end' : 'items-start'}`}>
-                      <span className="text-xs font-mono text-[#5c6478] uppercase tracking-widest mb-1 font-bold">
+                      <span className="text-[10px] font-mono text-[#5c6478] uppercase tracking-widest mb-1 font-bold">
                         {line.character}
                       </span>
-                      <div className={`px-5 py-3 rounded-2xl max-w-[85%] shadow-lg backdrop-blur-sm ${
+                      <div className={`px-3 py-2 rounded-2xl max-w-[85%] shadow-lg backdrop-blur-sm text-sm ${
                         isPeterOrSpidey 
                           ? (isSymbiote 
                               ? 'bg-gradient-to-br from-[#12161f]/90 to-[#05070a]/90 text-white border border-white/20 rounded-tr-sm'
